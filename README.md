@@ -1,26 +1,95 @@
-﻿# 데이터베이스 SQL 기초 - 데이터 조회(DQL), 서브쿼리 & 조인(JOIN) 정복 📊
+# 데이터베이스 SQL 기초 - 데이터 조회(DQL), 서브쿼리 & 조인(JOIN) 정복 📊
+
+<!-- workspace-readme-learning:start -->
+## 파일과 연결한 학습 안내
+
+아래 설명은 이 폴더의 실제 소스와 빌드 설정을 기준으로 정리했습니다. 기존 소개의 기능 설명은 연결된 파일과 함께 확인할 수 있습니다.
+
+### 주요 파일과 역할
+
+| 파일 | 역할과 읽을 내용 |
+| --- | --- |
+| [131115.sql](<131115.sql>) | 조회 또는 데이터 변경 SQL 실습 |
+| [131530.sql](<131530.sql>) | 조회 또는 데이터 변경 SQL 실습 |
+| [59041.sql](<59041.sql>) | 조회 또는 데이터 변경 SQL 실습 |
+| [dql01.sql](<dql01.sql>) | 조회 또는 데이터 변경 SQL 실습 |
+| [dql02.sql](<dql02.sql>) | 조회 또는 데이터 변경 SQL 실습 |
+| [join01.sql](<join01.sql>) | 조회 또는 데이터 변경 SQL 실습 |
+| [join02.sql](<join02.sql>) | 조회 또는 데이터 변경 SQL 실습 |
+| [subquery01.sql](<subquery01.sql>) | 테이블·키·제약 조건 정의와 데이터 준비 SQL |
+| [subquery02.sql](<subquery02.sql>) | 조회 또는 데이터 변경 SQL 실습 |
+| [131115.md](<131115.md>) | 설계·학습·운영 내용을 설명하는 문서 |
+| [131530.md](<131530.md>) | 설계·학습·운영 내용을 설명하는 문서 |
+| [59041.md](<59041.md>) | 설계·학습·운영 내용을 설명하는 문서 |
+| [dql01.md](<dql01.md>) | 설계·학습·운영 내용을 설명하는 문서 |
+| [dql02.md](<dql02.md>) | 설계·학습·운영 내용을 설명하는 문서 |
+| [join01.md](<join01.md>) | 설계·학습·운영 내용을 설명하는 문서 |
+| [join02.md](<join02.md>) | 설계·학습·운영 내용을 설명하는 문서 |
+| [subquery01.md](<subquery01.md>) | 설계·학습·운영 내용을 설명하는 문서 |
+| [subquery02.md](<subquery02.md>) | 설계·학습·운영 내용을 설명하는 문서 |
+
+### 실행과 설정 확인
+
+- SQL 파일을 DB 클라이언트에서 읽고 스키마·실습 데이터·조회·변경 순서를 구분해 실행합니다. 변경 SQL의 대상은 같은 조건의 SELECT로 먼저 확인합니다.
+
+### 관련 PDF와 보충 설명
+
+- [7/10 강의](<../260629_ex/새 폴더/7-10/README.md>): SELECT·서브쿼리·JOIN의 결과와 논리적 처리 순서를 연결합니다.
+
+이 링크는 구현을 이해하기 위한 관련 기초 자료입니다. 해당 강의가 이 저장소의 모든 기능이나 이후 버전의 API를 설명한다는 뜻은 아닙니다.
+
+### 읽는 순서와 복습
+
+- FROM·JOIN → WHERE → 그룹·집계 → 정렬 순으로 결과를 예상합니다. NULL·중복·매칭 없는 행과 집계 전후의 조건 차이를 확인합니다.
+
+<!-- workspace-readme-learning:end -->
 
 관계형 데이터베이스(RDB)에 저장된 수많은 표(Table)에서 필요한 데이터만 정확하게 쏙쏙 뽑아내는 SQL 조회 쿼리의 핵심을 공부하는 연습장입니다.
 
 ---
 
-## ?뱛 ?숈뒿 ?뚯씪 援ъ꽦 (Files)
+## 📂 학습 파일 구성 (Files)
 
-- [dql01.sql](file:///C:/workspace/260713_dql-subquery-join/dql01.sql) ~ [dql02.sql](file:///C:/workspace/260713_dql-subquery-join/dql02.sql) : 필터링(`WHERE`), 정렬(`ORDER BY`), 그룹화(`GROUP BY`) 기초 조회 쿼리
-- [subquery01.sql](file:///C:/workspace/260713_dql-subquery-join/subquery01.sql) ~ [subquery02.sql](file:///C:/workspace/260713_dql-subquery-join/subquery02.sql) : 쿼리문 안에 또 다른 쿼리를 중첩하여 사용해 복잡한 조건식을 푸는 서브쿼리 실습
-- [join01.sql](file:///C:/workspace/260713_dql-subquery-join/join01.sql) ~ [join02.sql](file:///C:/workspace/260713_dql-subquery-join/join02.sql) : 흩어져 있는 테이블을 연결 고리(외래키)를 기준으로 하나로 병합하는 JOIN 연산 실습
+- [dql01.sql](<dql01.sql>) ~ [dql02.sql](<dql02.sql>) : 필터링(`WHERE`), 정렬(`ORDER BY`), 그룹화(`GROUP BY`) 기초 조회 쿼리
+- [subquery01.sql](<subquery01.sql>) ~ [subquery02.sql](<subquery02.sql>) : 쿼리문 안에 또 다른 쿼리를 중첩하여 사용해 복잡한 조건식을 푸는 서브쿼리 실습
+- [join01.sql](<join01.sql>) ~ [join02.sql](<join02.sql>) : 흩어져 있는 테이블을 연결 고리(외래키)를 기준으로 하나로 병합하는 JOIN 연산 실습
 - 다수의 설명 문서들(.md) : 각각의 실습 SQL 쿼리의 작동 이론 해설
 
 ---
 
-## ?썱 諛곗슫 ?듭떖 媛쒕뀗 (What We Learned)
+## 🛠 배운 핵심 개념 (What We Learned)
 
 - **조인 (JOIN)**: 관계형 데이터베이스의 꽃인 테이블 결합(`INNER JOIN`, `LEFT OUTER JOIN`) 방식을 학습합니다.
 - **서브쿼리 (Subquery)**: 조건식 안에 임시 조회를 집어넣어, 특정 평균값보다 비싼 상품 목록 등을 정밀 필터링하는 법을 배웁니다.
 
 ---
 
-## ?? ?ㅽ뻾 諛??뺤씤 諛⑸쾿 (How to Run)
+## 🚀 실행 및 확인 방법 (How to Run)
 
 1. MySQL 또는 Oracle 등 사용 중인 RDBMS 콘솔 또는 GUI 툴(DBeaver 등)을 실행합니다.
 2. 연결된 데이터베이스 세션에서 각 `.sql` 파일의 질의문을 한 줄씩 블록 씌워 실행한 뒤 출력 그리드를 확인합니다.
+
+<!-- pdf-til-supplement:start -->
+## TIL 부연 설명 — PDF와 연결하기
+
+기존 실습 내용을 이해하기 위한 PDF 기반 부연 설명이다. 아래 예시는 개념을 설명하기 위한 것이며, 이 프로젝트에서 실행해 관찰한 결과와는 구분한다. 페이지 번호는 표지를 포함한 PDF 순서다.
+
+함께 읽을 파일: [131115.sql](<131115.sql>) · [131530.sql](<131530.sql>) · [59041.sql](<59041.sql>)
+
+### SELECT를 쓰는 순서와 해석하는 순서
+
+SQL은 원하는 결과를 선언하는 언어다. 이해를 위한 논리적 순서는 FROM·JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT로 볼 수 있다. 이는 DB가 실제로 수행하는 물리적 실행 계획과는 다르다. WHERE는 개별 행을, HAVING은 집계한 그룹을 거른다.
+
+**예시로 이해하기:** 부서별 인원이 3명 이상인 부서를 찾는다면 부서로 그룹을 만든 뒤 HAVING COUNT(*) >= 3을 적용한다. NULL은 값이 없음을 나타내므로 = NULL 대신 IS NULL을 사용하고, COUNT(컬럼)은 NULL을 제외하지만 COUNT(*)는 행을 센다는 차이를 확인한다.
+
+근거: 311-1 DQL — [15쪽](<../260629_ex/새 폴더/7-10/311-1_DQL.pdf#page=15>) · [21쪽](<../260629_ex/새 폴더/7-10/311-1_DQL.pdf#page=21>) · [22쪽](<../260629_ex/새 폴더/7-10/311-1_DQL.pdf#page=22>) · [23쪽](<../260629_ex/새 폴더/7-10/311-1_DQL.pdf#page=23>)
+
+### JOIN으로 늘어나는 행과 EXISTS의 의미
+
+JOIN은 연결 조건에 맞는 행 조합을 만든다. 한 회원에게 주문이 여러 개면 회원 정보도 여러 행에 반복될 수 있다. 존재 여부만 필요할 때는 EXISTS로 의도를 표현할 수 있다. LEFT JOIN은 대응 행이 없는 왼쪽 행도 남기지만 뒤 WHERE 조건이 그 행을 다시 제거할 수 있다.
+
+**예시로 이해하기:** 주문이 없는 회원도 표시하려면 오른쪽 테이블의 필터를 ON과 WHERE 중 어디에 둘지 구분한다. 결과 행 수가 예상보다 많다면 DISTINCT부터 붙이기보다 1:N 관계와 조인 조건을 먼저 확인한다.
+
+근거: 311-2 SubqueryJoin — [14쪽](<../260629_ex/새 폴더/7-10/311-2_SubqueryJoin.pdf#page=14>) · [20쪽](<../260629_ex/새 폴더/7-10/311-2_SubqueryJoin.pdf#page=20>) · [21쪽](<../260629_ex/새 폴더/7-10/311-2_SubqueryJoin.pdf#page=21>) · [30쪽](<../260629_ex/새 폴더/7-10/311-2_SubqueryJoin.pdf#page=30>)
+
+<!-- pdf-til-supplement:end -->
